@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inbal Lavi · Game Developer</title>
-<meta name="description" content="Inbal Lavi, game developer and technical artist. Games across engines and platforms, AI-assisted workflows, and festival animation films.">
+<meta name="description" content="Inbal Lavi, game developer. Games across engines and platforms, AI-assisted workflows, and festival animation films.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
@@ -76,7 +76,9 @@ h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;text-wrap:balance}
 @keyframes twinkle{0%,100%{opacity:.95}50%{opacity:.25}}
 .hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:clamp(48px,7vw,96px);padding-bottom:12px}
 .hero h1{font-size:clamp(52px,8.4vw,116px);font-weight:800;letter-spacing:-.01em}
-.hero .role{font:700 clamp(19px,2vw,24px)/1.3 var(--display);color:var(--star);margin:18px 0 12px}
+.hero .role{font:700 clamp(18px,2vw,24px)/1.35 var(--display);color:var(--star);margin:18px 0 12px}
+.hero .role span{white-space:nowrap}
+.hero .role i{font-style:normal;color:var(--mint);margin:0 .5em;opacity:.8}
 .hero p.lede{color:var(--soft);max-width:35em;margin:0 0 28px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .moon{justify-self:center;position:relative;width:clamp(190px,25vw,310px);aspect-ratio:1;animation:bob 3.2s steps(6) infinite alternate}
@@ -91,7 +93,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;text-wrap:balance}
   <div class="wrap hero-in">
     <div>
       <h1>Inbal Lavi</h1>
-      <div class="role">Game developer &amp; technical artist</div>
+      <div class="role"><span>Game Developer</span><i aria-hidden="true">|</i><span>AI-Assisted Workflows</span><i aria-hidden="true">|</i><span>Bug Squasher</span></div>
       <p class="lede">I build and ship complete games across engines and platforms: Unity, Unreal and Godot, for the web, Android and desktop. I use AI tools heavily to move faster, and I stay the one steering them. I also studied animation at Bezalel, so I care how things move as much as how they're wired.</p>
       <div class="cta">
         <a class="btn solid" href="#games">See my games</a>
@@ -172,6 +174,11 @@ h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;text-wrap:balance}
 .about h2,.resume h2,.contact h2{font-size:clamp(34px,4.6vw,52px);font-weight:800}
 .about p{color:var(--soft);margin:0 0 16px;max-width:38em}
 .about p.big{color:var(--ink);font-size:20px;line-height:1.5}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.fact{padding:16px 18px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.fact b{display:block;font:700 17px var(--display);margin-bottom:4px;color:var(--star)}
+.fact span{color:var(--soft);font-size:14.5px;line-height:1.45;display:block}
+@media(max-width:460px){.facts{grid-template-columns:1fr}}
 .ai{grid-column:1/-1;margin-top:8px;padding:clamp(20px,3vw,30px);border-radius:18px;background:var(--panel);border:1px solid var(--line)}
 .ai h3{font-size:22px;font-weight:700;margin-bottom:6px}
 .ai > p{margin:0 0 18px;max-width:52em}
@@ -200,6 +207,12 @@ h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;text-wrap:balance}
       <p class="big">I'm a game developer with a B.Sc. in Computer Science from The Hebrew University of Jerusalem and a BFA in Animation from Bezalel Academy of Art and Design.</p>
       <p>I have professional experience in both software and game development, and I like owning a feature end to end, from design spec to release: core gameplay, fast prototyping, and fixing what's broken under real deadline pressure. I've shipped complete games in 48 hours, and I pick up new engines, tools and technologies quickly, so the right tool for the game matters more to me than the one I used last time.</p>
       <p>Right now I'm a Unity developer at Beta Builders, building mini-games for Nick Academy, a live educational product, from gameplay systems to WebGL release.</p>
+      <div class="facts">
+        <div class="fact"><b>Trusted to lead end to end</b><span>Features taken from spec to a shipped, production-grade result for a live educational product</span></div>
+        <div class="fact"><b>A full game, solo, fast</b><span>KidQuiz: architecture, cloud backend and WebGL + Android builds in under 48 hours</span></div>
+        <div class="fact"><b>Learning-game prototypes</b><span>Educational and financial-literacy games with drag-and-drop, scoring and progress saving</span></div>
+        <div class="fact"><b>Festival films</b><span>Screened in Israel and abroad, including Fantoche, Animix and Haifa</span></div>
+      </div>
     </div>
     <div class="ai">
         <h3>AI speeds up the work. I own the result.</h3>
@@ -346,7 +359,7 @@ const projects = [
   { id:'last-bird-sliding', kind:'game', title:'Last Bird Sliding', tag:'Team', palette:['#123E6B','#8EC9FF','#FFE9A8'],
     summary:'Two penguins, one ice rink, a lot of fish. A fast 2-player PvP race.',
     description:['A fast-paced two-player PvP game: each player slides a penguin across the ice to eat as many fish as possible before time runs out. Special fish can help you or set you back.',
-      'Made in the Bezalel Game Jam class with Bezalel designers and Hebrew University developers. I owned the gameplay flow and player-interaction systems.'],
+      'Made in the Bezalel Game Jam class, working alongside a programmer and artists. I owned the gameplay flow and player-interaction systems.'],
     tech:['Unity','C#','Local multiplayer','Gameplay'],
     links:[{label:'Play on itch.io', url:'https://itsinb5.itch.io/last-bird-sliding'}],
     video:'', cover: ITCH + 'aW1nLzI0NDU0OTM3LnBuZw==/original/Z7CVTE.png' },
@@ -367,7 +380,7 @@ const projects = [
   { id:'creatures', kind:'game', title:'Creatures', tag:'Sole programmer', palette:['#2C4A1E','#B6E36E','#FFE9A8'],
     summary:'A life-sim where you create creatures, watch them evolve, or step in and shape their fate.',
     description:['A simulation game about the cycle of life: create creatures, watch them evolve and live out their lifecycle, or intervene and shape their fate.',
-      'A Bezalel graduation project designed by Eden Reem. I was the sole programmer: core systems and full asset integration. Built for Android tablets, and playable in the browser too.'],
+      'A Bezalel graduation project designed by Eden Reem. I was the sole programmer, working with one designer: core systems and full asset integration (prefabs). Built for Android tablets, and playable in the browser too.'],
     tech:['Unity','C#','Android','Touch input','Simulation'],
     links:[{label:'Play on itch.io', url:'https://itsinb5.itch.io/creatures'}],
     video:'', cover: ITCH + 'aW1nLzI0NDU0OTMwLnBuZw==/original/gI%2F90w.png' },
@@ -418,11 +431,11 @@ const experience = [
       'Fixed a critical reliability issue affecting user progress, and led multilingual and RTL support across Hebrew, Arabic and English',
       'Lead AI-assisted development with Claude Code, Codex, Grok, Cursor and Unity MCP: scoping requirements into tasks, directing implementation, and automating in-editor verification of game states'] },
   { role:'Performance Optimizations & Algorithms Engineer', org:'Mobileye', when:'2024–2026',
-    bullets:['Developed and maintained software features, debugged existing codebases and built automated test suites in Python (pytest)',
-      'Built and maintained OpenSearch dashboards for large-scale data analysis, monitoring and visualization',
-      'Used GitHub Copilot and other AI coding assistants to speed up development and debugging'] },
+    bullets:['Developed and maintained software features, debugged existing codebases, and built automated test suites using Python (pytest)',
+      'Built and maintained OpenSearch dashboards, working with large-scale data analysis, monitoring and visualization',
+      'Used AI-assisted development tools, including GitHub Copilot and other AI coding assistants, to accelerate development, debugging and workflow efficiency'] },
   { role:'Lab Support', org:'The Hebrew University of Jerusalem', when:'2020–2022',
-    bullets:['Supported students in Intro to Computer Science (Python) and Object-Oriented Programming (Java)'] }
+    bullets:['Assisted students with Intro to Computer Science course material and exercises (Python)','Assisted students with Object-Oriented Programming course material and exercises (Java)'] }
 ];
 const education = [
   { degree:'B.Sc. Computer Science', org:'The Hebrew University of Jerusalem', when:'2019–2022',
@@ -438,7 +451,7 @@ const skills = [
   { title:'AI coding tools', items:['Claude Code','Codex','Cursor','Grok','GitHub Copilot'] },
   { title:'Tools', items:['Git','Linear','Playwright'] },
   { title:'Animation & 3D', items:['Maya','3D animation','2D animation','Stop-motion'] },
-  { title:'Languages', items:['Hebrew','English'] }
+  { title:'Languages', items:['Hebrew (fluent)','English (fluent)'] }
 ];
 
 /* ---------------- site code ---------------- */
