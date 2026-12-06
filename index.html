@@ -1,249 +1,582 @@
-<!DOCTYPE HTML>
-<html>
-	<head>
-		<title>Inbal Lavi - Portfolio</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbal Lavi · Game Developer</title>
+<meta name="description" content="Inbal Lavi, game developer and technical artist. Games across engines and platforms, AI-assisted workflows, and festival animation films.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE   warm, a little playful, precise: a developer who also builds sets by hand
+   IDEA    the night desert from "Nocturnal Cacti": the page is a paper-cut stop-motion set
+   PICTURE a layered paper diorama under the hero; the pixel avatar hangs in the sky like a moon
+   COLOUR  night sky, paper violet ground, terracotta hills, cactus mint; mint = games, clay = animation
+   TYPE    Syne for headings, Karla for body */
+:root{
+  --night:#0F1233; --sky:#161A4A; --panel:#1C2058; --line:rgba(243,238,255,.12);
+  --ink:#F3EEFF; --soft:rgba(243,238,255,.76); --faint:rgba(243,238,255,.58);
+  --clay:#E9A27A; --mint:#6EE0B8; --star:#FFE9A8;
+  --display:'Syne',system-ui,sans-serif; --body:'Karla',system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;text-wrap:balance}
+:focus-visible{outline:2px solid var(--star);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 20px;border-radius:999px;font:700 15px var(--body);text-decoration:none;cursor:pointer;border:1.5px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.btn.solid{background:var(--mint);color:#0B2A24}
+.btn.solid:hover{background:#9AF0D2}
+.btn.clay{background:var(--clay);color:#3A1708}
+.btn.clay:hover{background:#F6BE9C}
+.btn.ghost{border-color:rgba(243,238,255,.35);color:var(--ink);background:transparent}
+.btn.ghost:hover{border-color:var(--ink);background:rgba(243,238,255,.06)}
+.btn svg{width:18px;height:18px;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cactus" viewBox="0 0 60 120"><path d="M24 120V20a6 6 0 0 1 12 0v100zM24 72H14a6 6 0 0 1-6-6V46a5 5 0 0 1 10 0v16h6zM36 62h8V38a5 5 0 0 1 10 0v24a6 6 0 0 1-6 6H36z"/></symbol>
+  <symbol id="i-itch" viewBox="0 0 24 24"><path fill="currentColor" d="M3.13 1.338C2.08 1.96.02 4.328 0 4.95v1.03c0 1.303 1.22 2.45 2.325 2.45 1.33 0 2.436-1.102 2.436-2.41 0 1.308 1.07 2.41 2.4 2.41 1.328 0 2.362-1.102 2.362-2.41 0 1.308 1.137 2.41 2.466 2.41h.024c1.33 0 2.466-1.102 2.466-2.41 0 1.308 1.034 2.41 2.363 2.41 1.33 0 2.4-1.102 2.4-2.41 0 1.308 1.106 2.41 2.435 2.41C22.78 8.43 24 7.282 24 5.98V4.95c-.02-.62-2.082-2.99-3.13-3.612-3.253-.114-5.508-.134-8.87-.133-3.362 0-7.945.053-8.87.133zm6.376 6.477a2.74 2.74 0 0 1-.468.602c-.5.49-1.19.795-1.947.795a2.786 2.786 0 0 1-1.95-.795c-.182-.178-.32-.37-.446-.59-.127.222-.303.412-.486.59a2.788 2.788 0 0 1-1.95.795c-.092 0-.187-.025-.264-.052-.107 1.113-.152 2.176-.168 2.95v.005l-.006 1.167c.02 2.334-.23 7.564 1.03 8.85 1.952.454 5.545.662 9.15.663 3.605 0 7.198-.21 9.15-.664 1.26-1.284 1.01-6.514 1.03-8.848l-.006-1.167v-.004c-.016-.775-.06-1.838-.168-2.95-.077.026-.172.052-.263.052a2.788 2.788 0 0 1-1.95-.795c-.184-.178-.36-.368-.486-.59-.127.22-.265.412-.447.59a2.786 2.786 0 0 1-1.95.794c-.76 0-1.446-.303-1.948-.793a2.74 2.74 0 0 1-.468-.602 2.738 2.738 0 0 1-.463.602 2.787 2.787 0 0 1-1.95.794h-.16a2.787 2.787 0 0 1-1.95-.793 2.738 2.738 0 0 1-.464-.602zm-2.004 2.59v.002c.795.002 1.5 0 2.373.953.687-.072 1.406-.108 2.125-.107.72 0 1.438.035 2.125.107.873-.953 1.578-.95 2.372-.953.376 0 1.876 0 2.92 2.934l1.123 4.028c.832 2.995-.266 3.068-1.636 3.07-2.03-.075-3.156-1.55-3.156-3.025-1.124.184-2.436.276-3.748.277-1.312 0-2.624-.093-3.748-.277 0 1.475-1.125 2.95-3.156 3.026-1.37-.004-2.468-.077-1.636-3.072l1.122-4.027c1.045-2.934 2.545-2.934 2.92-2.934zM12 12.714c-.002.002-2.14 1.964-2.523 2.662l1.4-.056v1.22c0 .056.56.033 1.123.007.562.026 1.124.05 1.124-.008v-1.22l1.4.055C14.138 14.677 12 12.713 12 12.713z"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  <symbol id="i-li" viewBox="0 0 24 24"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+  <symbol id="i-vimeo" viewBox="0 0 24 24"><path fill="currentColor" d="M23.9765 6.4168c-.105 2.338-1.739 5.5429-4.894 9.6088-3.2679 4.247-6.0258 6.3699-8.2898 6.3699-1.409 0-2.578-1.294-3.553-3.881l-1.9179-7.1138c-.719-2.584-1.488-3.878-2.312-3.878-.179 0-.806.378-1.8809 1.132l-1.129-1.457a315.06 315.06 0 003.501-3.1279c1.579-1.368 2.765-2.085 3.5539-2.159 1.867-.18 3.016 1.1 3.447 3.838.465 2.953.789 4.789.971 5.5069.5389 2.45 1.1309 3.674 1.7759 3.674.502 0 1.256-.796 2.265-2.385 1.004-1.589 1.54-2.797 1.612-3.628.144-1.371-.395-2.061-1.614-2.061-.574 0-1.167.121-1.777.391 1.186-3.8679 3.434-5.7568 6.7619-5.6368 2.4729.06 3.6279 1.664 3.4929 4.7969z"/></symbol>
+  <symbol id="i-laurel" viewBox="0 0 24 24"><g fill="currentColor"><path d="M9.2 21.5C4.6 19.6 2.4 14.6 3.6 8.6l1.2.3C3.8 14.4 5.6 18.6 9.7 20.4z"/><ellipse cx="3.2" cy="15.2" rx="1.1" ry="2.4" transform="rotate(-50 3.2 15.2)"/><ellipse cx="2.4" cy="11.4" rx="1.1" ry="2.3" transform="rotate(-25 2.4 11.4)"/><ellipse cx="3" cy="7.4" rx="1" ry="2.2" transform="rotate(10 3 7.4)"/><ellipse cx="6" cy="18.8" rx="1.1" ry="2.4" transform="rotate(-75 6 18.8)"/><path d="M14.8 21.5c4.6-1.9 6.8-6.9 5.6-12.9l-1.2.3c1 5.5-.8 9.7-4.9 11.5z"/><ellipse cx="20.8" cy="15.2" rx="1.1" ry="2.4" transform="rotate(50 20.8 15.2)"/><ellipse cx="21.6" cy="11.4" rx="1.1" ry="2.3" transform="rotate(25 21.6 11.4)"/><ellipse cx="21" cy="7.4" rx="1" ry="2.2" transform="rotate(-10 21 7.4)"/><ellipse cx="18" cy="18.8" rx="1.1" ry="2.4" transform="rotate(75 18 18.8)"/></g></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 5h16v14H4zM8 5v14M16 5v14M4 9h4M4 15h4M16 9h4M16 15h4"/></symbol>
+</svg>
 
-		<!-- Sidebar -->
-		<section id="sidebar">
-			<div class="inner">
-				<nav>
-					<ul>
-						<li><a href="#intro">About</a></li>
-						<!-- <li><a href="#showreel">Showreel</a></li> -->
-						<li><a href="#games">Projects</a></li>
-						<li><a href="#resume">Resume</a></li>
-						<li><a href="#contact">Get in touch</a></li>
-					</ul>
-				</nav>
-			</div>
-		</section>
+<style>
+.nav{position:sticky;top:0;z-index:20;background:rgba(15,18,51,.84);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{font:800 19px var(--display);text-decoration:none;flex:none}
+.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;padding:10px 13px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;color:var(--soft)}
+.links a:hover,.links a.on{color:var(--ink);background:rgba(243,238,255,.08)}
+@media(max-width:600px){.brand{display:none}.nav .wrap{justify-content:center}.links a{padding:10px 7px;font-size:14px}}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Inbal Lavi</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#games">Games</a><a href="#animation">Animation</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
-		<!-- Wrapper -->
-		<div id="wrapper">
+<style>
+.hero{position:relative;background:linear-gradient(180deg,#0B0E2C 0%,#141A52 62%,#1E2470 100%);overflow:hidden}
+.stars{position:absolute;inset:0;pointer-events:none}
+.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--star);box-shadow:0 0 6px var(--star);animation:twinkle 2.4s steps(3) infinite}
+@keyframes twinkle{0%,100%{opacity:.95}50%{opacity:.25}}
+.hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:clamp(48px,7vw,96px);padding-bottom:12px}
+.hero h1{font-size:clamp(52px,8.4vw,116px);font-weight:800;letter-spacing:-.01em}
+.hero .role{font:700 clamp(19px,2vw,24px)/1.3 var(--display);color:var(--star);margin:18px 0 12px}
+.hero p.lede{color:var(--soft);max-width:35em;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.moon{justify-self:center;position:relative;width:clamp(190px,25vw,310px);aspect-ratio:1;animation:bob 3.2s steps(6) infinite alternate}
+.moon::before{content:"";position:absolute;inset:-16%;border-radius:50%;background:radial-gradient(circle,rgba(255,233,168,.24),rgba(255,233,168,0) 68%)}
+.moon img{position:relative;display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;image-rendering:pixelated;border:6px solid #F6E6C4;box-shadow:0 24px 40px rgba(0,0,0,.35)}
+@keyframes bob{from{transform:translateY(0) rotate(-1.5deg)}to{transform:translateY(-10px) rotate(1.5deg)}}
+.scene{display:block;width:100%;height:clamp(150px,24vw,320px);margin-top:-10px}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr;gap:26px}.moon{order:-1;justify-self:start;width:136px}}
+</style>
+<section class="hero" id="top">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div>
+      <h1>Inbal Lavi</h1>
+      <div class="role">Game developer &amp; technical artist</div>
+      <p class="lede">I build and ship complete games across engines and platforms: Unity, Unreal and Godot, for the web, Android and desktop. I use AI tools heavily to move faster, and I stay the one steering them. I also studied animation at Bezalel, so I care how things move as much as how they're wired.</p>
+      <div class="cta">
+        <a class="btn solid" href="#games">See my games</a>
+        <a class="btn clay" href="#animation">Watch my films</a>
+        <a class="btn ghost" href="assets/Inbal-Lavi-CV.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-down"/></svg>Download CV</a>
+      </div>
+    </div>
+    <div class="moon"><img src="assets/avatar.png" alt="Pixel-art portrait of Inbal" width="627" height="627"></div>
+  </div>
+  <svg class="scene" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path fill="#9A5634" d="M-20 250 L170 70 L300 190 L300 260Z"/>
+    <path fill="#C77A4E" d="M170 70 L300 190 L360 250 L420 260 L300 260Z" opacity=".9"/>
+    <path fill="#A85E39" d="M980 260 L1180 40 L1300 170 L1300 260Z"/>
+    <path fill="#D98A5F" d="M1180 40 L1460 230 L1460 260 L1300 260 L1300 170Z"/>
+    <path fill="#8C4C2E" d="M420 262 L620 150 L760 262Z"/>
+    <path fill="#B86B42" d="M620 150 L860 262 L760 262Z"/>
+    <path fill="#5A3FA4" d="M0 236 C220 214 420 250 640 236 S1080 210 1440 232 V320 H0Z"/>
+    <path fill="#6A4BB5" d="M0 262 C260 246 520 274 760 258 S1180 240 1440 256 V320 H0Z"/>
+    <ellipse cx="980" cy="300" rx="260" ry="22" fill="#4E3896"/>
+    <ellipse cx="240" cy="292" rx="150" ry="14" fill="#4E3896"/>
+    <path fill="#3D4467" d="M1120 262 L1138 238 L1170 236 L1184 262Z"/>
+    <path fill="#565E84" d="M330 276 L342 264 L358 266 L364 278Z"/>
+    <use href="#cactus" x="196" y="170" width="54" height="108" fill="#2E8C80"/>
+    <use href="#cactus" x="1010" y="196" width="40" height="80" fill="#2E8C80"/>
+    <use href="#cactus" x="680" y="214" width="28" height="56" fill="#246F66"/>
+    <path fill="#8A63E0" d="M90 300 L96 270 L100 300 L108 262 L112 300 L120 276 L124 300Z"/>
+    <path fill="#8A63E0" d="M1300 290 L1306 262 L1310 290 L1318 256 L1322 290 L1330 268 L1334 290Z"/>
+  </svg>
+</section>
 
-			<!-- About -->
-			<section id="intro" class="wrapper style1 fullscreen fade-up">
-				<div class="inner">
-					<h1>Inbal Lavi</h1>
-					<h2>Game Developer | Technical Artist | Animator</h2>
-					<p>
-						Game Developer and Technical Artist with a background in both programming and animation. Graduate of a joint program in Computer Science at The Hebrew University of Jerusalem and Animation at Bezalel Academy of Arts and Design.
-					</p>
-					<p>
-						Focused on gameplay systems, architecture, and real-time implementation, with experience building games from concept to execution. Combines technical problem-solving with visual understanding, working across code, tools, and art integration. Comfortable collaborating in teams as well as developing projects independently.
-					</p>
-				</div>
-			</section>
+<style>
+.band{padding:clamp(56px,8vw,100px) 0}
+.games{background:linear-gradient(180deg,#6A4BB5 0,#2A2670 140px,var(--night) 420px)}
+.animation{border-top:1px solid var(--line);background:var(--sky)}
+.head{margin-bottom:30px;max-width:44em}
+.head h2{font-size:clamp(34px,4.6vw,52px);font-weight:800}
+.head p{margin:12px 0 0;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px}
+.grid.films{grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))}
+.card{display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);cursor:pointer;overflow:hidden;font:inherit;transition:border-color .15s,transform .15s}
+.card:hover{border-color:rgba(243,238,255,.34);transform:translateY(-3px)}
+.cover{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;background:#0A0C26}
+.cover img,.cover svg.drawn{display:block;width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:6px;padding:6px 12px 6px 9px;border-radius:999px;background:rgba(15,18,51,.86);font-weight:700;font-size:13px}
+.badge svg{width:14px;height:14px}
+.card-body{display:flex;flex-direction:column;gap:6px;padding:18px 20px 22px}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13.5px;font-weight:700;color:var(--faint)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.meta .tag{color:var(--c)}
+.card h3{font-size:22px;font-weight:700;line-height:1.15}
+.card p{margin:0;color:var(--soft);font-size:15.5px;line-height:1.5}
+.card p.fest,.fest{display:flex;gap:8px;align-items:flex-start;color:var(--star);font-weight:700;margin-top:6px}
+.fest svg{width:24px;height:24px;flex:none;margin-top:-2px}
+</style>
+<section class="band games" id="games">
+  <div class="wrap">
+    <div class="head">
+      <h2>Games</h2>
+      <p>Games I've built solo and with small teams, from 48-hour jams to Bezalel collaborations. Open one for the details and a link to play.</p>
+    </div>
+    <div class="grid" id="grid-game"></div>
+  </div>
+</section>
 
-			<!-- Showreel 
-			<section id="showreel" class="wrapper style2 fade-up">
-				<div class="inner">
-					<h2>Showreel</h2>
-					<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
-						<iframe src="https://player.vimeo.com/video/1172996293" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-					</div>
-				</div>
-			</section>
--->
-			<!-- Games -->
-			<section id="games" class="wrapper style2-alt spotlights">
-			<!-- 
-				<section>
-					<img src="images/pic01.jpg" alt="" />
-					<div class="content">
-						<div class="inner">
-							<h2>Game Project1</h2>
-							<p>Short description of the game. Focus on mechanics and what you built.</p>
-							<ul class="actions">
-								<li><a href="#" class="button">Play</a></li>
-								<li><a href="#" class="button">Code</a></li>
-							</ul>
-						</div>
-					</div>
-				</section>
-				-->
-				<section>
-					<span class="image"><img src="images/blastop.png" alt=""/></span>
-					<div class="content">
-						<div class="inner">
-							<h2>Blastop</h2>
-							<p>A physics-driven destruction game where players crash into objects to break them using dynamic power-ups and power-downs. Implemented core gameplay systems, object interactions, and explosion effects using particle systems. Contributed to overall game architecture with an OOP approach and integrated UI elements. Developed in a team with another programmer and artists.</p>
-							<ul class="actions">
-								<li><a href="https://arielzanzuri.itch.io/blaststop" class="button">Play</a></li>
-							</ul>
-						</div>
-					</div>
-				</section>
-				<section>
-					<span class="image"><img src="images/last_bird.png" alt=""/></span>
-					<div class="content">
-						<div class="inner">
-							<h2>Last Bird Sliding</h2>
-							<p>A competitive survival game where players must outlast each other through movement and positioning mechanics. Implemented core game mechanics, object integration, and UI systems. Collaborated with a programmer and artists, taking responsibility for gameplay flow and player interaction systems.</p>
-							<ul class="actions">
-								<li><a href="https://itsinb5.itch.io/last-bird-sliding" class="button">Play</a></li>
-							</ul>
-						</div>
-					</div>
-				</section>
-				<section>
-					<span class="image"><img src="images/creatures.png" alt=""/></span>
-					<div class="content">
-						<div class="inner">
-							<h2>Creatures</h2>
-							<p>A life simulation game where players create creatures, observe their evolution, and influence their lifecycle. Built from scratch as the sole developer alongside an artist, including system architecture, core mechanics, and cross-platform input (mouse and touch). Focused on simulation systems, player interaction, and stability across devices.</p>
-							<ul class="actions">
-								<li><a href="https://itsinb5.itch.io/creatures" class="button">Play</a></li>
-							</ul>
-						</div>
-					</div>
-				</section>						
-			</section>
-			
-			
-			<!-- Resume -->
-			<section id="resume" class="wrapper style3 fade-up">
-				<div class="inner">
-					<h2>Resume</h2>
-					<div class="features">
-						<section>
-							<span class="icon solid major fa-briefcase"></span>
-							<h3>Experience</h3><br/>
-							<h4><b>Mobileye – Performance Optimizations & Algorithms Engineer (2024–2025)</b><br/></h4>
-							<ul>
-								<li>Implement new features, Debug existing codebases, and develop comprehensive test suites using python (pytest)</li>
-								<li>Analysing and uploading data (python) while building and maintaining interactive dashboard interfaces using OpeanSearch platform</li>
-							</ul>	
-							<h4><b>The Hebrew University – Lab Support (2020–2021)</b><br/></h4>
-							<ul>
-								<li>Assisting students with Intro to CS course material and exercises (Python)</li>
-								<li>Assisting students with OOP course material and exercises (Java)</li>
-							</ul>													
-						</section>
-					</div>
-					<div class="features">
-						<section>						
-							<span class="icon solid major fa-book"></span>
-							<h3>Education</h3><br/>
-							<h4><b>Computer Science B.Sc – The Hebrew University of Jerusalem (2019–2022)</b><br/></h4>
-							<div class="row">
-								<div class="col-6 col-12-medium">
-									<ul>
-										<li>Game Development Jam – 89</li>
-										<li>Human-Computer Interaction – 95</li>
-									</ul>
-								</div>
-								<div class="col-6 col-12-medium">
-									<ul>
-										<li>Computer Graphics – 88</li>
-										<li>Object Oriented Programming – 97</li>
-									</ul>
-								</div>
-							</div>	
-							<h4><b>Animation BFA – Bezalel Academy of Art and Design (2021–2025)</b><br/></h4>
-							<ul>
-								<li>Animation across multiple platforms and techniques</li>
-								<li>Individual and team-based projects</li>
-							</ul>												
-						</section>
-					</div>
-					<div class="features">
-						<section>
-							<span class="icon solid major fa-code"></span>
-							<h3>Programming Languages</h3>
-							<div class="row">
-								<div class="col-6 col-12-medium">
-									<ul class="alt">
-										<li>Python</li>
-										<li>Java</li>
-										<li>C#</li>
-									</ul>
-								</div>
-								<div class="col-6 col-12-medium">
-									<ul class="alt">
-										<li>C</li>
-										<li>C++</li>
-										<li>Kotlin</li>
-									</ul>
-								</div>
-							</div>	
-						</section>
-					</div>
-					<div class="features">
-						<section>
-							<span class="icon solid major fa-wrench"></span>
-							<h3>Tools</h3>
-							<div class="row">
-								<div class="col-6 col-12-medium">
-									<ul class="alt">
-										<li>Unity</li>
-										<li>Unreal Engine</li>
-										<li>Godot</li>
-										<li>Git</li>
-									</ul>
-								</div>
-								<div class="col-6 col-12-medium">
-									<ul class="alt">
-										<li>Maya</li>
-										<li>Blender</li>
-										<li>Android</li>
-										<li>Photoshop</li>
-									</ul>
-								</div>
-							</div>	
-						</section>
-					</div>							
-				</div>
-			</section>
+<section class="band animation" id="animation">
+  <div class="wrap">
+    <div class="head">
+      <h2>Animation</h2>
+      <p>Stop-motion, 2D and 3D work from my BFA at Bezalel. Two of these films screened at festivals in Israel and abroad, including Fantoche, Animix, Anination and the Haifa Film Festival. Open one to watch it here.</p>
+    </div>
+    <div class="grid films" id="grid-animation"></div>
+  </div>
+</section>
 
-			<!-- Contact -->
-			<section id="contact" class="wrapper style1 fade-up">
-				<div class="inner">
-					<h2>Get in touch</h2>
-					<section>
-					<ul class="contact">
-					<li>
-					<h3>Email</h3>
-					<span>inbal.lavi5@gmail.com</span>
-					</li>
-					<li>
-					<h3>Phone</h3>
-					<span>052-6756-550</span>
-					</li>
-					<li>
-					<h3>More</h3>
-					<ul class="icons">
-						<li><a href="https://itsinb5.itch.io/" class="icon brands fa-itch-io"><span class="label">itch.io</span></a></li>
-						<li><a href="https://www.linkedin.com/in/inbal-lavi5/" class="icon brands fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
-						<li><a href="https://github.com/inbal-lavi5" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-					</ul>
-					</li>
-				</div>
-			</section>
+<style>
+.about{border-top:1px solid var(--line)}
+.about-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,6vw,80px)}
+.about h2,.resume h2,.contact h2{font-size:clamp(34px,4.6vw,52px);font-weight:800}
+.about p{color:var(--soft);margin:0 0 16px;max-width:38em}
+.about p.big{color:var(--ink);font-size:20px;line-height:1.5}
+.ai{grid-column:1/-1;margin-top:8px;padding:clamp(20px,3vw,30px);border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.ai h3{font-size:22px;font-weight:700;margin-bottom:6px}
+.ai > p{margin:0 0 18px;max-width:52em}
+.loop{list-style:none;counter-reset:st;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 18px;padding:0}
+.loop li{counter-increment:st;position:relative;padding:12px 12px 14px;border-radius:12px;background:rgba(15,18,51,.6);border-top:3px solid rgba(243,238,255,.25)}
+.loop li::before{content:counter(st);display:block;font:800 13px var(--display);color:var(--faint);margin-bottom:4px}
+.loop li.ai-step{border-top-color:var(--mint);background:rgba(110,224,184,.12)}
+.loop li.ai-step::before{content:counter(st) "  AI";color:var(--mint)}
+.loop b{display:block;font:700 15px/1.25 var(--display);margin-bottom:4px}
+.loop span{display:block;font-size:14px;color:var(--soft);line-height:1.4}
+@media(max-width:900px){.loop{grid-template-columns:1fr 1fr}.loop li:last-child{grid-column:1/-1}}
+@media(max-width:480px){.loop{grid-template-columns:1fr}}
+.ai-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ai-steps div{padding:14px 16px;border-radius:12px;background:rgba(15,18,51,.6)}
+.ai-steps b{display:block;font:700 16px var(--display);color:var(--mint);margin-bottom:4px}
+.ai-steps span{font-size:15px;color:var(--soft);line-height:1.45;display:block}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+@media(max-width:860px){.about-in{grid-template-columns:1fr}}
+@media(max-width:620px){.ai-steps{grid-template-columns:1fr}}
+.chip{display:inline-block;padding:4px 11px;border-radius:999px;background:rgba(243,238,255,.08);font-size:14px;font-weight:500;color:var(--soft)}
+</style>
+<section class="band about" id="about">
+  <div class="wrap about-in">
+    <h2>About</h2>
+    <div>
+      <p class="big">I'm a game developer with a B.Sc. in Computer Science from The Hebrew University of Jerusalem and a BFA in Animation from Bezalel Academy of Art and Design.</p>
+      <p>I have professional experience in both software and game development, and I like owning a feature end to end, from design spec to release: core gameplay, fast prototyping, and fixing what's broken under real deadline pressure. I've shipped complete games in 48 hours, and I pick up new engines, tools and technologies quickly, so the right tool for the game matters more to me than the one I used last time.</p>
+      <p>Right now I'm a Unity developer at Beta Builders, building mini-games for Nick Academy, a live educational product, from gameplay systems to WebGL release.</p>
+    </div>
+    <div class="ai">
+        <h3>AI speeds up the work. I own the result.</h3>
+        <p>I use AI across code exploration, implementation and documentation. My part is defining the problem and the direction, choosing between alternatives, and leading the review and polish until the result fits the game and the product.</p>
+        <ol class="loop">
+          <li><b>Goal &amp; requirements</b><span>What it must do and how it should feel</span></li>
+          <li><b>Context &amp; references</b><span>Constraints, existing code, visual references</span></li>
+          <li class="ai-step"><b>Alternatives &amp; implementation</b><span>Drafted and built with AI</span></li>
+          <li><b>Review, test, polish</b><span>Checked in the running game, sent back when it's off</span></li>
+          <li><b>Tested result</b><span>Ready for the next step</span></li>
+        </ol>
+        <div class="ai-steps">
+          <div><b>Acceleration</b><span>Reading code and mapping dependencies, proposing solutions, drafting implementations and prototypes, organising docs and helper tools.</span></div>
+          <div><b>Direction</b><span>I set requirements, desired behaviour, references and limits, steer architecture, visual language and game feel, and send back suggestions that don't fit the product.</span></div>
+          <div><b>Quality control</b><span>I check output against the code, the game and the references, catch mistakes and inconsistencies, and verify with before/after captures and real runs.</span></div>
+        </div>
+        <div class="tools"><span class="chip">Claude Code</span><span class="chip">Codex</span><span class="chip">Cursor</span><span class="chip">Grok</span><span class="chip">GitHub Copilot</span><span class="chip">Unity MCP</span></div>
+      </div>
+  </div>
+</section>
 
-		</div>
+<style>
+.resume{background:var(--sky);border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);margin-top:36px}
+.resume h3{font-size:20px;font-weight:700;color:var(--star);margin:0 0 6px}
+.entry{display:grid;grid-template-columns:112px minmax(0,1fr);gap:18px;padding:20px 0;border-top:1px solid var(--line)}
+.when{font-weight:700;font-size:14.5px;color:var(--faint);white-space:nowrap;padding-top:2px}
+.entry b{display:block;font:700 18px/1.3 var(--display)}
+.org{color:var(--faint);font-weight:700;font-size:15px;margin:2px 0 8px}
+.entry ul{margin:0;padding-left:18px;color:var(--soft);font-size:15.5px}
+.entry li{margin-bottom:5px}
+.grades{display:flex;flex-wrap:wrap;gap:6px}
+.edu-text{margin:0 0 10px;color:var(--soft);font-size:15.5px;max-width:40em}
+.skills{display:grid;gap:22px}
+.skills b{font:700 16px var(--display)}
+.skills .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.skills .chip{font-size:14.5px;padding:6px 12px;background:var(--panel);border:1px solid var(--line);color:var(--ink)}
+.cv-link{margin-top:28px}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+@media(max-width:460px){.entry{grid-template-columns:1fr;gap:4px}}
+</style>
+<section class="band resume" id="resume">
+  <div class="wrap">
+    <h2>Resume</h2>
+    <div class="cols">
+      <div>
+        <h3>Experience</h3>
+        <div id="experience"></div>
+        <h3 style="margin-top:36px">Education</h3>
+        <div id="education"></div>
+      </div>
+      <div>
+        <h3>Skills</h3>
+        <div class="skills" id="skills"></div>
+        <a class="btn ghost cv-link" href="assets/Inbal-Lavi-CV.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-down"/></svg>Download CV (PDF)</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-		<footer id="footer" class="wrapper style1-alt">
-			<div class="inner">
-				<ul class="menu">
-					<li>&copy; Inbal Lavi. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-				</ul>
-			</div>
-		</footer>
+<style>
+.contact{position:relative;text-align:center;overflow:hidden;background:linear-gradient(180deg,var(--night),#1E2470);padding-bottom:0}
+.contact p.sub{color:var(--soft);margin:14px auto 34px;max-width:30em}
+.reach{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-bottom:26px}
+.reach-item{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 20px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.reach-item a{font-weight:700;text-decoration:none}
+.reach-item a:hover{color:var(--mint)}
+.copy{min-height:36px;padding:0 14px;border-radius:999px;border:0;background:rgba(243,238,255,.1);color:var(--ink);font:700 13px var(--body);cursor:pointer}
+.copy:hover{background:rgba(243,238,255,.18)}
+.socials{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.contact .scene{height:clamp(90px,12vw,150px);margin-top:56px}
+.foot{background:#6A4BB5;padding:24px 0 36px;color:rgba(243,238,255,.85);font-size:14px;text-align:center}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p class="sub">Hiring for a game or tools role, or have a project in mind? I'd love to hear about it.</p>
+    <div class="reach">
+      <div class="reach-item"><a href="mailto:inbal.lavi5@gmail.com">inbal.lavi5@gmail.com</a><button class="copy" type="button" data-copy="inbal.lavi5@gmail.com">Copy</button></div>
+      <div class="reach-item"><a href="tel:+972526756550">052-6756-550</a><button class="copy" type="button" data-copy="+972526756550">Copy</button></div>
+    </div>
+    <div class="socials">
+      <a class="btn ghost" href="https://itsinb5.itch.io/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-itch"/></svg>itch.io</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/inbal-lavi5/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-li"/></svg>LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/inbal-lavi5" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
+    </div>
+  </div>
+  <svg class="scene" viewBox="0 0 1440 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path fill="#5A3FA4" d="M0 70 C260 40 520 86 780 64 S1200 40 1440 66 V150 H0Z"/>
+    <path fill="#6A4BB5" d="M0 100 C300 80 600 110 900 94 S1260 82 1440 96 V150 H0Z"/>
+    <use href="#cactus" x="1180" y="6" width="44" height="88" fill="#2E8C80"/>
+    <use href="#cactus" x="210" y="40" width="30" height="60" fill="#246F66"/>
+  </svg>
+  <div class="foot">© <span id="yr"></span> Inbal Lavi</div>
+</section>
 
-		<script src="assets/js/jquery.min.js"></script>
-		<script src="assets/js/jquery.scrollex.min.js"></script>
-		<script src="assets/js/jquery.scrolly.min.js"></script>
-		<script src="assets/js/browser.min.js"></script>
-		<script src="assets/js/breakpoints.min.js"></script>
-		<script src="assets/js/util.js"></script>
-		<script src="assets/js/main.js"></script>
+<style>
+dialog{width:min(1000px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(6,8,26,.8);backdrop-filter:blur(4px)}
+dialog[open]{animation:pop .22s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.d-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;gap:8px;padding:10px;pointer-events:none;height:64px}
+.d-wrap{margin-top:-64px}
+.d-media{position:relative;aspect-ratio:16/9;background:#05061A}
+.d-media iframe,.d-media img,.d-media svg.drawn{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
+.d-body{padding:24px clamp(20px,4vw,36px) 32px}
+.d-body h3{font-size:clamp(26px,3.4vw,36px);font-weight:800;margin:8px 0 14px}
+.d-body p{color:var(--soft);margin:0 0 14px;max-width:46em}
+.d-note{color:var(--star)!important;font-weight:700}
+.d-tech{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 22px}
+.d-links{display:flex;flex-wrap:wrap;gap:10px}
+.icon-btn{pointer-events:auto;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:rgba(15,18,51,.88);color:var(--ink);cursor:pointer}
+.icon-btn:hover{background:var(--ink);color:var(--night)}
+.icon-btn svg{width:20px;height:20px}
+.d-nav{display:flex;gap:8px}
+@media(max-width:600px){dialog{width:100%;max-height:none;height:100dvh;margin:0;border-radius:0;border:0}}
+</style>
+<dialog id="dlg" aria-labelledby="d-title">
+  <div class="d-bar">
+    <div class="d-nav">
+      <button class="icon-btn" type="button" id="prev" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="icon-btn" type="button" id="next" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <button class="icon-btn" type="button" id="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="d-wrap">
+    <div class="d-media" id="d-media"></div>
+    <div class="d-body" id="d-body"></div>
+  </div>
+</dialog>
 
-	</body>
+<script>
+{
+/* ================================================================
+   YOUR CONTENT. Edit here.
+   kind:  'game' or 'animation' (decides which section it shows in)
+   video: a Vimeo, Google Drive or YouTube link; it plays inside the
+          project window. Drive files must be shared "Anyone with the link".
+   cover: an image path ('assets/x.jpg') or URL. If it fails to load,
+          a drawn cover in the project's colours shows instead.
+   ================================================================ */
+const ITCH = 'https://img.itch.zone/';
+const projects = [
+  { id:'last-bird-sliding', kind:'game', title:'Last Bird Sliding', tag:'Team', palette:['#123E6B','#8EC9FF','#FFE9A8'],
+    summary:'Two penguins, one ice rink, a lot of fish. A fast 2-player PvP race.',
+    description:['A fast-paced two-player PvP game: each player slides a penguin across the ice to eat as many fish as possible before time runs out. Special fish can help you or set you back.',
+      'Made in the Bezalel Game Jam class with Bezalel designers and Hebrew University developers. I owned the gameplay flow and player-interaction systems.'],
+    tech:['Unity','C#','Local multiplayer','Gameplay'],
+    links:[{label:'Play on itch.io', url:'https://itsinb5.itch.io/last-bird-sliding'}],
+    video:'', cover: ITCH + 'aW1nLzI0NDU0OTM3LnBuZw==/original/Z7CVTE.png' },
+  { id:'blastop', kind:'game', title:'Blastop', tag:'Team', palette:['#5B1E3F','#FF8FB8','#FFE9A8'],
+    summary:'A physics-driven destruction game: crash into things and break them with power-ups.',
+    description:['A physics-driven destruction game where you crash into objects to break them, helped or hindered by power-ups and power-downs.',
+      'I worked with artists and developers on asset integration, compositing, and real-time VFX and particle systems.'],
+    tech:['Unity','C#','Physics','VFX','Particles'],
+    links:[{label:'Download on itch.io', url:'https://arielzanzuri.itch.io/blaststop'}],
+    video:'', cover: ITCH + 'aW1nLzgwNjAxMzAuanBn/original/gzX0J9.jpg' },
+  { id:'kidquiz', kind:'game', title:'KidQuiz', tag:'Solo', palette:['#0E5B57','#6EE0B8','#FFE9A8'],
+    summary:"A kids' trivia game for WebGL and Android, built and shipped solo in under 48 hours.",
+    description:["A friendly trivia game for quick rounds: pick a topic, answer five questions against the clock, and see where you land on the global leaderboard.",
+      "I built it solo with Claude Code and Unity MCP. Questions come live from an online trivia API with an offline fallback, and scores go to a Firebase leaderboard over REST. Architecture, cloud backend and two platform builds, done in under 48 hours."],
+    tech:['Unity 6','C#','Firebase REST','WebGL','Android','Claude Code','Unity MCP'],
+    links:[{label:'Play on itch.io', url:'https://itsinb5.itch.io/kidquiz'}],
+    video:'', cover: ITCH + 'aW1nLzI4NzY0NzcwLnBuZw==/original/SdaZRF.png', focus:'50% 20%' },
+  { id:'creatures', kind:'game', title:'Creatures', tag:'Sole programmer', palette:['#2C4A1E','#B6E36E','#FFE9A8'],
+    summary:'A life-sim where you create creatures, watch them evolve, or step in and shape their fate.',
+    description:['A simulation game about the cycle of life: create creatures, watch them evolve and live out their lifecycle, or intervene and shape their fate.',
+      'A Bezalel graduation project designed by Eden Reem. I was the sole programmer: core systems and full asset integration. Built for Android tablets, and playable in the browser too.'],
+    tech:['Unity','C#','Android','Touch input','Simulation'],
+    links:[{label:'Play on itch.io', url:'https://itsinb5.itch.io/creatures'}],
+    video:'', cover: ITCH + 'aW1nLzI0NDU0OTMwLnBuZw==/original/gI%2F90w.png' },
+  { id:'dragons', kind:'game', title:'I Want to Kill Dragons!', tag:'Game jam', palette:['#5A1F14','#FF9B6A','#FFE9A8'],
+    summary:'A complete game made in 48 hours at a Unity game jam.',
+    description:['A Unity game jam project built in 48 hours with Itai Valach and Anyatsu.',
+      'I built the gameplay and animations and integrated the existing art assets into the engine to ship a complete game under a tight deadline.'],
+    tech:['Unity','C#','Animation','48-hour jam'],
+    links:[{label:'Download on itch.io', url:'https://itaiuukl.itch.io/i-want-to-kill-dragons'}],
+    video:'', cover: ITCH + 'aW1nLzE5MjI4Mjc1LnBuZw==/original/M%2FImtx.png' },
+  { id:'nocturnal-cacti', kind:'animation', title:'Nocturnal Cacti', tag:'Stop-motion', palette:['#1B1E52','#E9A27A','#FFE9A8'],
+    summary:'A bunch of cacti on their nightly routine, built and shot by hand.',
+    description:['A stop-motion film about cacti waking up in the desert night to perform quiet rituals of their own: mesmerizing, strange and beautiful.',
+      'Selected for a special Bezalel Screen-Based Arts collaboration: the film played on monitors at the Dan Hotel Jerusalem, with framed stills hung in the guest rooms.'],
+    festivals:'Screened at Fantoche, Animix and Anination',
+    tech:['Stop-motion','Set and puppet building','Bezalel'],
+    links:[], video:'https://vimeo.com/1053058726', cover:'https://i.vimeocdn.com/video/1978892502-f4fa72586e629ac11be61ff4e0b9acd2231ceb6b5c371af0b4e915c4d544e467-d_1280x720', cover2:'assets/nocturnal-cacti.jpg' },
+  { id:'yoyo', kind:'animation', title:'Yθyo only sleêps when riφe, But ηoT Alwayz', tag:'Graduation film', palette:['#3B1D5E','#C79BFF','#E9A27A'],
+    summary:'Three stories in 3D, 2D and stop-motion where nothing goes quite as expected.',
+    description:["Our Bezalel graduation film: a mixed-media anthology in 3D, 2D and stop-motion, three stories where nothing goes quite the way you'd expect.",
+      'Made with Itai Valach and Eilon Caplan Raday. Sound design by Tomer Naftali, Itai Naftali and me.'],
+    festivals:"Screened at the Haifa Film Festival, TISFF, Animix, Anination, Shablulim and Bezalel's Screen-Based Arts Festival",
+    tech:['3D','2D','Stop-motion','Sound design'],
+    links:[], video:'https://vimeo.com/1137448509',
+    cover:'https://i.vimeocdn.com/video/2083482748-b1b91bf3312b3cdf88fbf4f31d4de4d855dfd93dcc79c9498fdb03aee4f72ad9-d_1280x720' },
+  { id:'sneewittchen', kind:'animation', title:'Sneewittchen', tag:'2D animation', palette:['#2E3A1E','#D2E08A','#E9A27A'],
+    summary:'Snow White skips through the forest and meets the Evil Queen. She may not be the princess you know.',
+    description:['Snow White sings and skips through the forest and meets the Evil Queen, but she might not be the classic princess we all think we know.',
+      'A 2D animated short. I was an animator and the screenwriter.'],
+    tech:['2D animation','Screenwriting','Bezalel'],
+    links:[], video:'https://vimeo.com/1102150932',
+    cover:'https://i.vimeocdn.com/video/2037813125-62808d34708e1e0928c56ab10e79fba31505777025103cd2a257cc85a495bf06-d_1280x720' },
+  { id:'aang-loop', kind:'animation', title:'Aang loop', tag:'3D animation', palette:['#5A3A12','#FFB35C','#BFE8FF'],
+    summary:'A 3D animation loop in Maya: character animation on an existing rig, plus a scene I designed, lit and textured.',
+    description:['A looping 3D animation made in Maya. I animated the character using an existing rig.',
+      'I also designed the whole scene and did all of its lighting and texturing.'],
+    tech:['Maya','3D animation','Lighting','Texturing','Scene design'],
+    links:[], video:'https://drive.google.com/file/d/147otjtXRUsaJ7eSmEH8p1DLZxlt2fETI/view',
+    cover:'https://drive.google.com/thumbnail?id=147otjtXRUsaJ7eSmEH8p1DLZxlt2fETI&sz=w1280' }
+];
+
+const experience = [
+  { role:'Unity Developer', org:'Beta Builders (backed by Paramount Global), Nick Academy', when:'2026–now',
+    bullets:['Architected a modular mini-game framework (memory, image puzzle, spot-the-difference) that separates game rules, level data, themes and shared UI, so new content and brands plug in without duplicating infrastructure',
+      'Built a ScriptableObject-based theme system and an editor tool to create, preview, test and export levels to WebGL, and to manage themes and worlds',
+      "Defined the product's visual language across games and turned it into a spec, shared components, and a reusable HUD and tintable-button kit",
+      'Polished game feel: fixed input bleed, character timing, animation completion and movement during screen transitions',
+      'Fixed a critical reliability issue affecting user progress, and led multilingual and RTL support across Hebrew, Arabic and English',
+      'Lead AI-assisted development with Claude Code, Codex, Grok, Cursor and Unity MCP: scoping requirements into tasks, directing implementation, and automating in-editor verification of game states'] },
+  { role:'Performance Optimizations & Algorithms Engineer', org:'Mobileye', when:'2024–2026',
+    bullets:['Developed and maintained software features, debugged existing codebases and built automated test suites in Python (pytest)',
+      'Built and maintained OpenSearch dashboards for large-scale data analysis, monitoring and visualization',
+      'Used GitHub Copilot and other AI coding assistants to speed up development and debugging'] },
+  { role:'Lab Support', org:'The Hebrew University of Jerusalem', when:'2020–2022',
+    bullets:['Supported students in Intro to Computer Science (Python) and Object-Oriented Programming (Java)'] }
+];
+const education = [
+  { degree:'B.Sc. Computer Science', org:'The Hebrew University of Jerusalem', when:'2019–2022',
+    text:'Coursework in object-oriented design, computer graphics and human-computer interaction, plus a game development jam.',
+    chips:['OOP 97','HCI 95','Game Dev Jam 89','Computer Graphics 88'] },
+  { degree:'BFA Animation', org:'Bezalel Academy of Art and Design', when:'2021–2025',
+    text:'Animation studies across platforms and techniques, in long- and short-term projects, solo and in teams: 3D animation using existing rigs, 2D animation and stop-motion. Films screened at festivals in Israel and abroad.',
+    chips:['3D animation','2D animation','Stop-motion','Festival screenings'] }
+];
+const skills = [
+  { title:'Engines & platforms', items:['Unity','Unreal Engine','Godot','Android','WebGL','HTML/CSS','Vercel'] },
+  { title:'Programming languages', items:['C#','C++','Java','Python','Kotlin','C'] },
+  { title:'AI coding tools', items:['Claude Code','Codex','Cursor','Grok','GitHub Copilot'] },
+  { title:'Tools', items:['Git','Linear','Playwright'] },
+  { title:'Animation & 3D', items:['Maya','3D animation','2D animation','Stop-motion'] },
+  { title:'Languages', items:['Hebrew','English'] }
+];
+
+/* ---------------- site code ---------------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLOR = { game:'var(--mint)', animation:'var(--clay)' };
+
+function embedUrl(url){
+  if(!url) return '';
+  let m;
+  if((m = url.match(/vimeo\.com\/(?:.*?\/)?(?:video\/)?(\d+)(?:\/([0-9a-f]+))?/i))){
+    const h = m[2] || (url.match(/[?&]h=([0-9a-f]+)/i)||[])[1];
+    return 'https://player.vimeo.com/video/' + m[1] + '?autoplay=1&title=0&byline=0&portrait=0' + (h ? '&h=' + h : '');
+  }
+  if(/drive\.google\.com/.test(url) && (m = url.match(/\/d\/([\w-]+)|[?&]id=([\w-]+)/)))
+    return 'https://drive.google.com/file/d/' + (m[1]||m[2]) + '/preview';
+  if((m = url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/)))
+    return 'https://www.youtube-nocookie.com/embed/' + m[1] + '?autoplay=1&rel=0';
+  return url;
+}
+const watchLink = url => /vimeo/.test(url) ? {label:'Watch on Vimeo', icon:'i-vimeo'} : /drive\.google/.test(url) ? {label:'Open in Google Drive', icon:'i-film'} : {label:'Open video', icon:'i-film'};
+
+const HILLS = ['M-10 150 L70 78 L130 132 L190 70 L260 140 L330 104 V180 H-10Z','M-10 120 L60 140 L150 64 L230 128 L280 96 L330 132 V180 H-10Z',
+  'M-10 140 L40 100 L110 150 L210 58 L330 146 V180 H-10Z','M-10 112 L90 150 L170 92 L240 140 L300 76 L330 98 V180 H-10Z'];
+function drawnCover(p){
+  const [bg, fg, hi] = p.palette, i = projects.indexOf(p);
+  const lines = []; let line = '';
+  for(const w of p.title.split(' ')){ if((line + ' ' + w).trim().length > 15 && line){ lines.push(line); line = w; } else line = (line + ' ' + w).trim(); }
+  lines.push(line);
+  const fs = lines.length > 1 ? 21 : 26;
+  return `<svg class="drawn" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="320" height="180" fill="${bg}"/>
+    <circle cx="${[262,236,276,250][i%4]}" cy="40" r="18" fill="${hi}" opacity=".9"/>
+    <path d="${HILLS[i % 4]}" fill="${fg}" opacity=".35"/>
+    <path d="M-10 160 C60 148 140 168 210 156 S300 148 330 156 V180 H-10Z" fill="${fg}" opacity=".7"/>
+    <use href="#cactus" x="${[34,252,58,220][i%4]}" y="108" width="26" height="52" fill="${bg}" opacity=".85"/>
+    <text x="20" y="${lines.length > 1 ? 36 : 44}" fill="${hi}" font-family="Syne, sans-serif" font-weight="800" font-size="${fs}">${lines.slice(0,2).map((l,k) => `<tspan x="20" dy="${k ? fs * 1.1 : 0}">${esc(l)}</tspan>`).join('')}</text>
+  </svg>`;
+}
+const coverHtml = (p, eager) => p.cover
+  ? `<img src="${esc(p.cover)}" alt="" data-id="${esc(p.id)}" ${p.focus ? `style="object-position:${esc(p.focus)}"` : ''} loading="${eager ? 'eager' : 'lazy'}" referrerpolicy="no-referrer">`
+  : drawnCover(p);
+// if a cover image can't load, swap in the drawn cover
+document.addEventListener('error', e => {
+  const img = e.target;
+  if(img.tagName !== 'IMG' || !img.dataset.id) return;
+  const p = projects.find(x => x.id === img.dataset.id); if(!p) return;
+  if(p.cover2 && !img.dataset.fb){ img.dataset.fb = '1'; img.src = p.cover2; }
+  else img.outerHTML = drawnCover(p);
+}, true);
+
+function renderGrid(kind){
+  $('#grid-' + kind).innerHTML = projects.filter(p => p.kind === kind).map(p => `
+    <button class="card" type="button" data-id="${esc(p.id)}" style="--c:${COLOR[p.kind]}">
+      <div class="cover">${coverHtml(p)}${p.video ? `<span class="badge"><svg aria-hidden="true"><use href="#i-play"/></svg>Watch</span>` : ''}</div>
+      <div class="card-body">
+        <div class="meta"><span class="dot"></span><span class="tag">${esc(p.tag)}</span></div>
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.summary)}</p>
+        ${p.festivals ? `<p class="fest"><svg aria-hidden="true"><use href="#i-laurel"/></svg><span>${esc(p.festivals)}</span></p>` : ''}
+      </div>
+    </button>`).join('');
+}
+['game','animation'].forEach(k => {
+  renderGrid(k);
+  $('#grid-' + k).addEventListener('click', e => { const c = e.target.closest('.card'); if(c) openProject(c.dataset.id); });
+});
+
+/* project window */
+const dlg = $('#dlg');
+let current = null, opener = null;
+function openProject(id){
+  const p = projects.find(x => x.id === id); if(!p) return;
+  current = p;
+  const src = embedUrl(p.video);
+  $('#d-media').innerHTML = src
+    ? `<iframe src="${esc(src)}" title="${esc(p.title)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`
+    : coverHtml(p, true);
+  const links = p.links.map((l, i) => `<a class="btn ${i ? 'ghost' : (p.kind === 'game' ? 'solid' : 'clay')}" href="${esc(l.url)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-itch"/></svg>${esc(l.label)}</a>`);
+  if(p.video){ const w = watchLink(p.video); links.push(`<a class="btn ghost" href="${esc(p.video)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#${w.icon}"/></svg>${w.label}</a>`); }
+  $('#d-body').innerHTML = `
+    <div class="meta" style="--c:${COLOR[p.kind]}"><span class="dot"></span><span class="tag">${p.kind === 'game' ? 'Game' : 'Animation'}</span><span>${esc(p.tag)}</span></div>
+    <h3 id="d-title">${esc(p.title)}</h3>
+    ${p.description.map(t => `<p>${esc(t)}</p>`).join('')}
+    ${p.festivals ? `<p class="d-note fest"><svg aria-hidden="true"><use href="#i-laurel"/></svg><span>${esc(p.festivals)}.</span></p>` : ''}
+    ${p.note ? `<p class="d-note">${esc(p.note)}</p>` : ''}
+    <div class="d-tech">${p.tech.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>
+    <div class="d-links">${links.join('')}</div>`;
+  if(!dlg.open){ opener = document.activeElement; dlg.showModal(); }
+  dlg.scrollTop = 0;
+  history.replaceState(null, '', '#p-' + p.id);
+}
+function step(d){
+  const list = projects.filter(p => p.kind === current.kind), i = list.indexOf(current);
+  openProject(list[(i + d + list.length) % list.length].id);
+}
+$('#prev').addEventListener('click', () => step(-1));
+$('#next').addEventListener('click', () => step(1));
+$('#close').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', e => { if(e.target === dlg) dlg.close(); });
+dlg.addEventListener('keydown', e => { if(e.key === 'ArrowLeft') step(-1); if(e.key === 'ArrowRight') step(1); });
+dlg.addEventListener('close', () => {
+  $('#d-media').innerHTML = '';
+  history.replaceState(null, '', location.pathname + location.search);
+  if(opener && opener.focus) opener.focus();
+});
+
+/* resume */
+$('#experience').innerHTML = experience.map(e => `
+  <div class="entry"><div class="when">${esc(e.when)}</div><div><b>${esc(e.role)}</b><div class="org">${esc(e.org)}</div>
+  <ul>${e.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul></div></div>`).join('');
+$('#education').innerHTML = education.map(e => `
+  <div class="entry"><div class="when">${esc(e.when)}</div><div><b>${esc(e.degree)}</b><div class="org">${esc(e.org)}</div>
+  ${e.text ? `<p class="edu-text">${esc(e.text)}</p>` : ''}<div class="grades">${e.chips.map(g => `<span class="chip">${esc(g)}</span>`).join('')}</div></div></div>`).join('');
+$('#skills').innerHTML = skills.map(g => `<div><b>${esc(g.title)}</b>
+  <div class="chips">${g.items.map(s => `<span class="chip">${esc(s)}</span>`).join('')}</div></div>`).join('');
+
+/* stars */
+const stars = [[6,14],[14,38],[22,9],[31,26],[44,12],[52,34],[63,8],[71,22],[83,15],[91,31],[38,44],[77,42],[58,52],[18,58],[96,10]];
+$('#stars').innerHTML = stars.map(([x,y],i) => `<i style="left:${x}%;top:${y}%;animation-delay:${(i%5)*-.48}s"></i>`).join('');
+
+/* copy buttons */
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
+  catch(_) { b.textContent = 'Copy failed'; }
+  setTimeout(() => b.textContent = 'Copy', 1600);
+}));
+
+/* active nav link */
+const navLinks = [...document.querySelectorAll('.links a')];
+const spy = new IntersectionObserver(entries => entries.forEach(en => {
+  if(en.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
+}), { rootMargin:'-45% 0px -50% 0px' });
+['games','animation','about','resume','contact'].forEach(id => spy.observe(document.getElementById(id)));
+
+$('#yr').textContent = new Date().getFullYear();
+if(location.hash.startsWith('#p-')) openProject(location.hash.slice(3));
+}
+</script>
+</body>
 </html>
