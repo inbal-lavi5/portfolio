@@ -95,7 +95,8 @@ h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;text-wrap:balance}
       <div class="role"><span>Game Developer</span><span>Technical Artist</span><span>AI-Assisted Workflows</span><span>Bug Squasher</span></div>
       <p class="lede">I build and ship complete games across engines and platforms: Unity, Unreal and Godot, for the web, Android and desktop. I use AI tools heavily to move faster, and I stay the one steering them. I also studied animation at Bezalel, so I care how things move as much as how they're wired.</p>
       <div class="cta">
-        <a class="btn solid" href="#games">See my games</a>
+        <a class="btn solid" href="#showreel" id="play-reel"><svg aria-hidden="true"><use href="#i-play"/></svg>Watch my showreel</a>
+        <a class="btn ghost" href="#games">See my games</a>
         <a class="btn clay" href="#animation">Watch my films</a>
         <a class="btn ghost" href="assets/Inbal-Lavi-CV.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-down"/></svg>Download CV</a>
       </div>
@@ -121,6 +122,26 @@ h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;text-wrap:balance}
     <path fill="#8A63E0" d="M90 300 L96 270 L100 300 L108 262 L112 300 L120 276 L124 300Z"/>
     <path fill="#8A63E0" d="M1300 290 L1306 262 L1310 290 L1318 256 L1322 290 L1330 268 L1334 290Z"/>
   </svg>
+</section>
+
+<style>
+.reel{background:#6A4BB5;padding:0 0 clamp(40px,6vw,72px)}
+.reel-in{position:relative}
+.reel-frame{position:relative;border-radius:18px;overflow:hidden;background:#05061A;box-shadow:0 30px 60px rgba(10,8,40,.45);border:6px solid #F6E6C4}
+.reel-frame video{display:block;width:100%;aspect-ratio:16/9;background:#05061A}
+.reel-cap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:14px;color:#F3EEFF}
+.reel-cap h2{font-size:clamp(26px,3vw,34px);font-weight:800}
+.reel-cap span{color:rgba(243,238,255,.85);font-size:15.5px}
+</style>
+<section class="reel" id="showreel">
+  <div class="wrap reel-in">
+    <div class="reel-cap"><h2>Showreel</h2><span>Gameplay, tech art and animation, in 74 seconds.</span></div>
+    <div class="reel-frame">
+      <video id="reel-video" controls playsinline preload="metadata" poster="assets/showreel-poster.jpg" aria-label="Inbal Lavi showreel">
+        <source src="assets/showreel.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
 </section>
 
 <style>
@@ -164,6 +185,63 @@ h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;text-wrap:balance}
       <p>Stop-motion, 2D and 3D work from my BFA at Bezalel. Two of these films screened at festivals in Israel and abroad, including Fantoche, Animix, Anination and the Haifa Film Festival. Open one to watch it here.</p>
     </div>
     <div class="grid films" id="grid-animation"></div>
+  </div>
+</section>
+
+<style>
+.beyond{border-top:1px solid var(--line)}
+.beyond-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,32px);align-items:stretch}
+.case{display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);cursor:pointer;overflow:hidden;font:inherit;transition:border-color .15s,transform .15s}
+.case:hover{border-color:rgba(243,238,255,.34);transform:translateY(-3px)}
+.case img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.case .card-body{padding:20px 22px 24px}
+.case h3{font-size:24px;font-weight:700}
+.case p{margin:0;color:var(--soft);font-size:15.5px;line-height:1.5}
+.case .more{margin-top:10px;color:var(--star);font-weight:700;font-size:15px}
+.terms{padding:clamp(20px,3vw,28px);border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.terms h3{font-size:21px;font-weight:700;margin-bottom:4px}
+.terms > p{color:var(--soft);margin:0 0 14px;font-size:15.5px}
+.terms h4{font:700 15px var(--display);color:var(--star);margin:18px 0 8px}
+.terms ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.terms li{position:relative;padding-left:20px;color:var(--soft);font-size:15px;line-height:1.45}
+.terms li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:2px;background:var(--mint)}
+.terms li b{color:var(--ink);font-weight:700}
+@media(max-width:900px){.beyond-in{grid-template-columns:1fr}}
+</style>
+<section class="band beyond" id="beyond">
+  <div class="wrap">
+    <div class="head">
+      <h2>Beyond games</h2>
+      <p>I build software outside game engines too. This one was written with Claude Code as the coding agent, and me setting the rules, reviewing every stage and pushing back on every shortcut.</p>
+    </div>
+    <div class="beyond-in">
+      <button class="case" type="button" data-id="finance-tracker">
+        <img src="assets/finance/01_dashboard.jpg" alt="" loading="lazy">
+        <div class="card-body">
+          <div class="meta" style="--c:var(--star)"><span class="dot"></span><span class="tag">Full-stack web app</span></div>
+          <h3>Personal Finance Tracker</h3>
+          <p>Syncs Israeli bank and credit-card transactions, categorizes them, and tracks spending, budgets, investments and loans, in Hebrew and right to left. Bank credentials never leave the home machine.</p>
+          <span class="more">See the screens and the full story</span>
+        </div>
+      </button>
+      <div class="terms">
+        <h3>Built with AI, on my terms</h3>
+        <p>The AI wrote the code. I set the rules it worked inside and caught what it got wrong.</p>
+        <h4>My rules</h4>
+        <ul>
+          <li><b>Nothing is committed without my sign-off.</b> Every stage stops for my review and testing.</li>
+          <li><b>A design discussion isn't a go-ahead.</b> Ideas get parked until I decide.</li>
+          <li><b>Security and product trade-offs are my call,</b> not the AI's default.</li>
+          <li><b>"It ran without an error" isn't proof.</b> Verified against the real database and real requests.</li>
+        </ul>
+        <h4>What I caught</h4>
+        <ul>
+          <li><b>Fake numbers to make charts look full.</b> Replaced with honest empty states.</li>
+          <li><b>One purchase turned into a permanent rule.</b> Now a pattern is learned only when it repeats.</li>
+          <li><b>An over-engineered sync mechanism.</b> Pulled out for a simpler, direct one.</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -323,6 +401,17 @@ dialog[open]{animation:pop .22s ease-out}
 .d-note{color:var(--star)!important;font-weight:700}
 .d-tech{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 22px}
 .d-links{display:flex;flex-wrap:wrap;gap:10px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:0 0 6px}
+.thumbs button{flex:none;width:96px;height:60px;padding:0;border-radius:8px;overflow:hidden;border:2px solid transparent;background:#05061A;cursor:pointer;opacity:.65}
+.thumbs button[aria-pressed=true]{border-color:var(--star);opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.gal-cap{font-size:14.5px!important;color:var(--ink)!important;margin:0 0 18px!important}
+.gal-cap span{color:var(--faint)}
+.d-ai{margin:6px 0 22px;padding:18px 20px;border-radius:14px;background:rgba(15,18,51,.6);border:1px solid var(--line)}
+.d-ai h4{font:700 16px var(--display);color:var(--star);margin:0 0 8px}
+.d-ai h4 + p{margin-bottom:16px}
+.d-ai ol{margin:0;padding-left:20px;color:var(--soft);display:grid;gap:8px;font-size:15.5px}
+.d-ai li b{color:var(--ink)}
 .icon-btn{pointer-events:auto;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:rgba(15,18,51,.88);color:var(--ink);cursor:pointer}
 .icon-btn:hover{background:var(--ink);color:var(--night)}
 .icon-btn svg{width:20px;height:20px}
@@ -390,6 +479,23 @@ const projects = [
     tech:['Unity','C#','Animation','48-hour jam'],
     links:[{label:'Download on itch.io', url:'https://itaiuukl.itch.io/i-want-to-kill-dragons'}],
     video:'', cover: ITCH + 'aW1nLzE5MjI4Mjc1LnBuZw==/original/M%2FImtx.png' },
+  { id:'finance-tracker', kind:'software', title:'Personal Finance Tracker', tag:'Full-stack web app', palette:['#1B1E52','#FFE9A8','#6EE0B8'],
+    summary:'Bank sync, budgets, investments and loans for a two-person household.',
+    description:['A personal finance app for a two-person household: it syncs transactions from Israeli banks and credit cards every day, categorizes them, and shows spending, budgets, investments and loans in one place, in Hebrew, right to left.',
+      'The defining rule: bank credentials never reach the cloud, not even encrypted. The cloud half (FastAPI on Vercel, Postgres on Neon) holds the financial data and works from any device. The local half runs only on the home machine, keeps the credentials AES-256-GCM encrypted in a separate database, runs the bank sync and pushes transactions up. One React codebase builds two targets, and the credential screens simply don\'t exist in the cloud build.',
+      'Built in eight stages, each shipping a backend endpoint together with the screen that uses it.'],
+    ai:{ intro:'Built with Claude Code. The AI wrote the code; I set the rules it worked inside, reviewed and tested every stage before anything was committed, and corrected it whenever it chose a shortcut over correctness or security.',
+      caught:[
+        ['Treating a security promise as a guideline','The bank-scraping library runs with real credentials, so I required a real audit (network hosts, write or transfer capability, obfuscated code) before adoption, and again on every version bump.'],
+        ['Learning a rule from a single purchase','Every manual category pick became a permanent rule, filling the list with one-off purchases. Now a pattern is learned only after it repeats.'],
+        ['"Looks finished" over "is true"','The analytics filled missing history with invented numbers. No fabricated data, ever: a month without data shows an empty state.'],
+        ['Convenience over my constraint','It picked price providers that needed a sign-up after I had ruled sign-ups out, so it went back and found ones that need none.'],
+        ['Seeing a risk and not acting','After a schema change it only warned about a stale background service, which then crashed a real sync. Now a stale process gets restarted immediately.'],
+        ['Over-engineering','A polling loop for cross-machine requests nobody needed. Both real triggers already happen on the home machine, so it came out.']] },
+    gallery:[['01_dashboard','Dashboard: balance and monthly overview'],['02_analytics','Analytics: spending by category'],['03_budgets','Budgets: plan vs. actual'],['04_transactions','Transactions: searchable, filterable ledger'],['05_portfolio','Investment portfolio'],['06_loans','Loan payoff tracking'],['07_mobile_dashboard','Mobile view']],
+    galleryNote:'Screenshots show demo data.',
+    tech:['Python','FastAPI','SQLAlchemy','PostgreSQL','React','TypeScript','Vite','Playwright','Vercel','Neon','Docker','AES-256-GCM','Claude Code'],
+    links:[], video:'', cover:'assets/finance/01_dashboard.jpg' },
   { id:'nocturnal-cacti', kind:'animation', title:'Nocturnal Cacti', tag:'Stop-motion', palette:['#1B1E52','#E9A27A','#FFE9A8'],
     summary:'A bunch of cacti on their nightly routine, built and shot by hand.',
     description:['A stop-motion film about cacti waking up in the desert night to perform quiet rituals of their own: mesmerizing, strange and beautiful.',
@@ -456,7 +562,8 @@ const skills = [
 /* ---------------- site code ---------------- */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const COLOR = { game:'var(--mint)', animation:'var(--clay)' };
+const COLOR = { game:'var(--mint)', animation:'var(--clay)', software:'var(--star)' };
+const KIND_LABEL = { game:'Game', animation:'Animation', software:'Software' };
 
 function embedUrl(url){
   if(!url) return '';
@@ -524,26 +631,44 @@ const dlg = $('#dlg');
 let current = null, opener = null;
 function openProject(id){
   const p = projects.find(x => x.id === id); if(!p) return;
-  current = p;
+  current = p; galIndex = 0;
   const src = embedUrl(p.video);
   $('#d-media').innerHTML = src
     ? `<iframe src="${esc(src)}" title="${esc(p.title)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`
-    : coverHtml(p, true);
+    : p.gallery ? `<img id="gal-img" src="assets/finance/${esc(p.gallery[0][0])}.jpg" alt="${esc(p.gallery[0][1])}">` : coverHtml(p, true);
+  const gallery = p.gallery ? `<div class="thumbs" role="group" aria-label="Screens">${p.gallery.map(([f,c],i) => `<button type="button" data-g="${i}" aria-pressed="${!i}" aria-label="${esc(c)}"><img src="assets/finance/${esc(f)}.jpg" alt=""></button>`).join('')}</div><p class="gal-cap" id="gal-cap">${esc(p.gallery[0][1])}<span> ${esc(p.galleryNote || '')}</span></p>` : '';
+  const ai = p.ai ? `<div class="d-ai"><h4>How I built it with AI</h4><p>${esc(p.ai.intro)}</p><h4>Mistakes I caught and corrected</h4><ol>${p.ai.caught.map(([t,d]) => `<li><b>${esc(t)}.</b> ${esc(d)}</li>`).join('')}</ol></div>` : '';
   const links = p.links.map((l, i) => `<a class="btn ${i ? 'ghost' : (p.kind === 'game' ? 'solid' : 'clay')}" href="${esc(l.url)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-itch"/></svg>${esc(l.label)}</a>`);
   if(p.video){ const w = watchLink(p.video); links.push(`<a class="btn ghost" href="${esc(p.video)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#${w.icon}"/></svg>${w.label}</a>`); }
   $('#d-body').innerHTML = `
-    <div class="meta" style="--c:${COLOR[p.kind]}"><span class="dot"></span><span class="tag">${p.kind === 'game' ? 'Game' : 'Animation'}</span><span>${esc(p.tag)}</span></div>
+    <div class="meta" style="--c:${COLOR[p.kind]}"><span class="dot"></span><span class="tag">${KIND_LABEL[p.kind]}</span><span>${esc(p.tag)}</span></div>
     <h3 id="d-title">${esc(p.title)}</h3>
+    ${gallery}
     ${p.description.map(t => `<p>${esc(t)}</p>`).join('')}
+    ${ai}
     ${p.festivals ? `<p class="d-note fest"><svg aria-hidden="true"><use href="#i-laurel"/></svg><span>${esc(p.festivals)}.</span></p>` : ''}
     ${p.note ? `<p class="d-note">${esc(p.note)}</p>` : ''}
     <div class="d-tech">${p.tech.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>
     <div class="d-links">${links.join('')}</div>`;
+  const single = projects.filter(x => x.kind === p.kind).length < 2;
+  $('#prev').hidden = $('#next').hidden = single && !p.gallery;
   if(!dlg.open){ opener = document.activeElement; dlg.showModal(); }
   dlg.scrollTop = 0;
   history.replaceState(null, '', '#p-' + p.id);
 }
+function showGal(i){
+  if(!current || !current.gallery) return;
+  const n = current.gallery.length; i = (i + n) % n;
+  const [f,c] = current.gallery[i];
+  $('#gal-img').src = 'assets/finance/' + f + '.jpg'; $('#gal-img').alt = c;
+  $('#gal-cap').firstChild.textContent = c;
+  document.querySelectorAll('.thumbs button').forEach((b,k) => b.setAttribute('aria-pressed', k === i));
+  galIndex = i;
+}
+let galIndex = 0;
+$('#d-body').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if(b) showGal(+b.dataset.g); });
 function step(d){
+  if(current && current.gallery){ showGal(galIndex + d); return; }
   const list = projects.filter(p => p.kind === current.kind), i = list.indexOf(current);
   openProject(list[(i + d + list.length) % list.length].id);
 }
@@ -552,6 +677,8 @@ $('#next').addEventListener('click', () => step(1));
 $('#close').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', e => { if(e.target === dlg) dlg.close(); });
 dlg.addEventListener('keydown', e => { if(e.key === 'ArrowLeft') step(-1); if(e.key === 'ArrowRight') step(1); });
+document.querySelector('.case').addEventListener('click', e => { galIndex = 0; openProject(e.currentTarget.dataset.id); });
+$('#play-reel').addEventListener('click', () => { const v = $('#reel-video'); setTimeout(() => { v.play().catch(() => {}); }, 450); });
 dlg.addEventListener('close', () => {
   $('#d-media').innerHTML = '';
   history.replaceState(null, '', location.pathname + location.search);
