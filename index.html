@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inbal Lavi · Game Developer</title>
-<meta name="description" content="Inbal Lavi, game developer. Games across engines and platforms, AI-assisted workflows, and festival animation films.">
+<title>Inbal Lavi · Game Developer &amp; Technical Artist</title>
+<meta name="description" content="Inbal Lavi, Game Developer and Technical Artist. Games across engines and platforms, AI-assisted workflows, and festival animation films.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
@@ -76,9 +76,8 @@ h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;text-wrap:balance}
 @keyframes twinkle{0%,100%{opacity:.95}50%{opacity:.25}}
 .hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:clamp(48px,7vw,96px);padding-bottom:12px}
 .hero h1{font-size:clamp(52px,8.4vw,116px);font-weight:800;letter-spacing:-.01em}
-.hero .role{font:700 clamp(18px,2vw,24px)/1.35 var(--display);color:var(--star);margin:18px 0 12px}
-.hero .role span{white-space:nowrap}
-.hero .role i{font-style:normal;color:var(--mint);margin:0 .5em;opacity:.8}
+.hero .role{display:flex;flex-wrap:wrap;row-gap:6px;overflow:hidden;margin:18px 0 12px -.6em;font:700 clamp(18px,2vw,24px)/1.2 var(--display);color:var(--star)}
+.hero .role span{white-space:nowrap;padding:0 .6em;margin-left:-2px;border-left:2px solid rgba(110,224,184,.8)}
 .hero p.lede{color:var(--soft);max-width:35em;margin:0 0 28px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .moon{justify-self:center;position:relative;width:clamp(190px,25vw,310px);aspect-ratio:1;animation:bob 3.2s steps(6) infinite alternate}
@@ -93,7 +92,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;text-wrap:balance}
   <div class="wrap hero-in">
     <div>
       <h1>Inbal Lavi</h1>
-      <div class="role"><span>Game Developer</span><i aria-hidden="true">|</i><span>AI-Assisted Workflows</span><i aria-hidden="true">|</i><span>Bug Squasher</span></div>
+      <div class="role"><span>Game Developer</span><span>Technical Artist</span><span>AI-Assisted Workflows</span><span>Bug Squasher</span></div>
       <p class="lede">I build and ship complete games across engines and platforms: Unity, Unreal and Godot, for the web, Android and desktop. I use AI tools heavily to move faster, and I stay the one steering them. I also studied animation at Bezalel, so I care how things move as much as how they're wired.</p>
       <div class="cta">
         <a class="btn solid" href="#games">See my games</a>
@@ -204,7 +203,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;text-wrap:balance}
   <div class="wrap about-in">
     <h2>About</h2>
     <div>
-      <p class="big">I'm a game developer with a B.Sc. in Computer Science from The Hebrew University of Jerusalem and a BFA in Animation from Bezalel Academy of Art and Design.</p>
+      <p class="big">I'm a game developer and technical artist with a B.Sc. in Computer Science from The Hebrew University of Jerusalem and a BFA in Animation from Bezalel Academy of Art and Design.</p>
       <p>I have professional experience in both software and game development, and I like owning a feature end to end, from design spec to release: core gameplay, fast prototyping, and fixing what's broken under real deadline pressure. I've shipped complete games in 48 hours, and I pick up new engines, tools and technologies quickly, so the right tool for the game matters more to me than the one I used last time.</p>
       <p>Right now I'm a Unity developer at Beta Builders, building mini-games for Nick Academy, a live educational product, from gameplay systems to WebGL release.</p>
       <div class="facts">

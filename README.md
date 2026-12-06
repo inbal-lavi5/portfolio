@@ -1,6 +1,6 @@
 # Inbal Lavi · Portfolio
 
-Personal portfolio of Inbal Lavi, game developer and technical artist: games, animation films, resume and contact.
+Personal portfolio of Inbal Lavi, Game Developer and Technical Artist: games, animation films, resume and contact.
 
 **Live site:** https://inbal-lavi5.github.io/portfolio/
 
