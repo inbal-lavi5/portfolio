@@ -46,6 +46,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;text-wrap:balance}
   <symbol id="i-li" viewBox="0 0 24 24"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
   <symbol id="i-vimeo" viewBox="0 0 24 24"><path fill="currentColor" d="M23.9765 6.4168c-.105 2.338-1.739 5.5429-4.894 9.6088-3.2679 4.247-6.0258 6.3699-8.2898 6.3699-1.409 0-2.578-1.294-3.553-3.881l-1.9179-7.1138c-.719-2.584-1.488-3.878-2.312-3.878-.179 0-.806.378-1.8809 1.132l-1.129-1.457a315.06 315.06 0 003.501-3.1279c1.579-1.368 2.765-2.085 3.5539-2.159 1.867-.18 3.016 1.1 3.447 3.838.465 2.953.789 4.789.971 5.5069.5389 2.45 1.1309 3.674 1.7759 3.674.502 0 1.256-.796 2.265-2.385 1.004-1.589 1.54-2.797 1.612-3.628.144-1.371-.395-2.061-1.614-2.061-.574 0-1.167.121-1.777.391 1.186-3.8679 3.434-5.7568 6.7619-5.6368 2.4729.06 3.6279 1.664 3.4929 4.7969z"/></symbol>
   <symbol id="i-laurel" viewBox="0 0 24 24"><g fill="currentColor"><path d="M9.2 21.5C4.6 19.6 2.4 14.6 3.6 8.6l1.2.3C3.8 14.4 5.6 18.6 9.7 20.4z"/><ellipse cx="3.2" cy="15.2" rx="1.1" ry="2.4" transform="rotate(-50 3.2 15.2)"/><ellipse cx="2.4" cy="11.4" rx="1.1" ry="2.3" transform="rotate(-25 2.4 11.4)"/><ellipse cx="3" cy="7.4" rx="1" ry="2.2" transform="rotate(10 3 7.4)"/><ellipse cx="6" cy="18.8" rx="1.1" ry="2.4" transform="rotate(-75 6 18.8)"/><path d="M14.8 21.5c4.6-1.9 6.8-6.9 5.6-12.9l-1.2.3c1 5.5-.8 9.7-4.9 11.5z"/><ellipse cx="20.8" cy="15.2" rx="1.1" ry="2.4" transform="rotate(50 20.8 15.2)"/><ellipse cx="21.6" cy="11.4" rx="1.1" ry="2.3" transform="rotate(25 21.6 11.4)"/><ellipse cx="21" cy="7.4" rx="1" ry="2.2" transform="rotate(-10 21 7.4)"/><ellipse cx="18" cy="18.8" rx="1.1" ry="2.4" transform="rotate(75 18 18.8)"/></g></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M13 2 4 14h6l-1 8 9-12h-6z"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></symbol>
   <symbol id="i-film" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 5h16v14H4zM8 5v14M16 5v14M4 9h4M4 15h4M16 9h4M16 15h4"/></symbol>
 </svg>
@@ -153,6 +154,13 @@ h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;text-wrap:balance}
 .grid.films{grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))}
 .card{display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);cursor:pointer;overflow:hidden;font:inherit;transition:border-color .15s,transform .15s}
 .card:hover{border-color:rgba(243,238,255,.34);transform:translateY(-3px)}
+.feat-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-bottom:22px}
+.card.feat .cover{aspect-ratio:16/10}
+.card.feat h3{font-size:26px}
+.card.feat .card-body{padding:20px 22px 24px}
+.speed{display:flex;gap:8px;align-items:flex-start;color:var(--mint)!important;font-weight:700;margin-top:6px!important}
+.speed svg{width:18px;height:18px;flex:none;margin-top:2px}
+@media(max-width:760px){.feat-row{grid-template-columns:1fr}}
 .cover{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;background:#0A0C26}
 .cover img,.cover svg.drawn{display:block;width:100%;height:100%;object-fit:cover}
 .badge{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:6px;padding:6px 12px 6px 9px;border-radius:999px;background:rgba(15,18,51,.86);font-weight:700;font-size:13px}
@@ -170,8 +178,9 @@ h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;text-wrap:balance}
   <div class="wrap">
     <div class="head">
       <h2>Games</h2>
-      <p>Games I've built solo and with small teams, from 48-hour jams to Bezalel collaborations. Open one for the details and a link to play.</p>
+      <p>Games I've built solo and with small teams, from AI-directed HTML5 projects to 48-hour jams and Bezalel collaborations. Open one for the details and a link to play.</p>
     </div>
+    <div class="feat-row" id="feat-game"></div>
     <div class="grid" id="grid-game"></div>
   </div>
 </section>
@@ -440,6 +449,42 @@ dialog[open]{animation:pop .22s ease-out}
    ================================================================ */
 const ITCH = 'https://img.itch.zone/';
 const projects = [
+  { id:'win-moments-fx', kind:'game', featured:true, title:'Win Moments FX', tag:'Tech art, HTML5', palette:['#3B1D5E','#FFC857','#FFE9A8'],
+    summary:'Slot machine win effects in three themes, with every number tunable live. All art and sound made in code.',
+    speed:'First playable 8 minutes after the build started. Brief to public release in about 24 hours.',
+    description:["In a slot game, the win moment is the product: the half second of anticipation before the last reel lands, the slam of a big win title, the coin fountain. I wanted to show both halves of that job: designing those moments as an animator, and shipping them as reusable, configurable code.",
+      "A playable 5-reel slot with the full win ladder (reel stops with bounce, anticipation on the last reel, small, big and mega wins) in three complete themes: Egypt, Space and Candy. Every number that shapes an effect is a live slider. Every symbol is painted in code with one shared material, and all sound is synthesized, with an instrument kit per theme. It runs on desktop, on phones in portrait and landscape, and in itch.io fullscreen."],
+    ai:{ intro:'Built with Claude Code under my creative direction: I chose the concept, set the look and feel, reviewed every build, caught the bugs and drove each change. The agent wrote the code. Consistency came from structure: one shared symbol material and one presets object that every theme overrides.',
+      listTitle:'My direction: feedback that changed the project', sep:' → ',
+      caught:[
+        ['"This looks bad" (the first skeleton)','A full design pass: lit vector symbols, themed backgrounds, a logo, styled win titles and a redesigned panel.'],
+        ['"The sounds are cute, but could be grander and more musical"','Hall reverb, brass, timpani and choir, a fanfare built on a chord progression, and a key change into the mega win.'],
+        ['"Every theme should sound like its theme"','An instrument kit per theme: oud and darbuka for Egypt, lasers and synths for Space, marimba and pops for Candy.'],
+        ['Bugs I caught while testing','The game stayed small after resizing, the spin button ignored clicks, the machine sat too low, and itch.io fullscreen left an empty band.'],
+        ['"The cover is just a screenshot"','A designed cover, banner and page art, rendered from the game\'s own drawing code.']] },
+    galleryDir:'assets/winfx',
+    gallery:[['02_hero','Big win in the Egypt theme: light rays, coin fountain and a counting title.'],['03_screen_1','Anticipation: the last reel keeps spinning, glows, and the screen dims.'],['04_screen_2','Big win in the Candy theme.'],['05_screen_3','Mega win in the Space theme.'],['06_screen_4','The tuning panel: every effect number is a live slider.'],['07_before_after_1','Design pass, idle screen: the first skeleton and the same screen 45 minutes later.'],['08_before_after_2','Design pass, mega win: flat placeholder versus the finished moment.'],['09_before_after_3','Sound per theme, shown as spectrograms: before, all themes sounded alike; after, each has its own instruments.'],['10_timeline','Build timeline, from brief to public release.']],
+    tech:['TypeScript','PixiJS','GSAP','Web Audio API','lil-gui','Vite','Claude Code'],
+    links:[{label:'Play on itch.io', url:'https://itsinb5.itch.io/win-moments-fx'},{label:'Code on GitHub', url:'https://github.com/inbal-lavi5/win-moments-fx', icon:'i-gh'}],
+    video:'', cover:'assets/winfx/01_cover.jpg', focus:'50% 35%' },
+  { id:'coin-cascade', kind:'game', featured:true, title:'Coin Cascade', tag:'Playable ad, HTML5', palette:['#4A1530','#FFC857','#FFE9A8'],
+    summary:'A coin pusher playable ad that branches into three variants: a new world, a new mechanic and a new mini game.',
+    speed:'Base ad playable 6 minutes after the build started. Brief to four working ads in under 2 hours.',
+    description:['Playable ad teams win by testing many variations of one proven ad. I built an original coin pusher ad to real ad-network rules, with every variant coming from one config file, so a new variation is a setting, not a rewrite.',
+      'Tap to drop coins until a teetering tower collapses in slow motion with a camera push-in and pays out in BIG, MEGA and EPIC tiers. Three variants each change one thing: a sunken-ship world, an aim-and-fire coin cannon, and a side-view peg board mini game whose jackpot flips the camera onto the pusher. Each ad ships as one self-contained HTML file of about 0.7 MB (the limit is 5 MB), in portrait and landscape, MRAID 3.0 aware, with synthesized sound and event tracking.'],
+    ai:{ intro:'Built with Claude Code under my creative direction: I chose the concept, set the look and feel, reviewed every build, caught the bugs and drove each change. The agent wrote the code. All variants come from one config file, so the agent changed settings, not copies of the game.',
+      listTitle:'My direction: feedback that changed the project', sep:' → ',
+      caught:[
+        ['"Not fun. You can\'t even see the coins fall or the tower crash"','A juice pass: slow motion and camera zoom on the collapse, a tray that fills, squash and stretch on every tap, and an "ALMOST!" tease.'],
+        ['"Bigger, more explosive, crazier sound. Look at what works"','A research pass on winning ads, then a taller tower, a shockwave, three win tiers and adaptive music.'],
+        ['"The environment change isn\'t noticeable enough"','Not a recolour but a new world: a sunken ship with light shafts, seaweed, fish, pearls and its own music.'],
+        ['"The sand jars just add to what\'s there"','The mini game became a side-view peg board, a different game from a different angle, whose jackpot flips the camera back onto the pusher.'],
+        ['Rotation needed a replay, and the mute button "looks terrible"','Instant re-layout on rotation and resize, and a redesigned mute button inset in the sign.']] },
+    galleryDir:'assets/coin',
+    gallery:[['02_hero','The variant gallery: the base ad and its three variants, switchable in one page.'],['03_screen_1','Base ad: the EPIC WIN after the tower collapses.'],['04_screen_2','Environment variant: a sunken ship under the sea.'],['05_screen_3','Mechanic variant: drag to aim the coin cannon, release to fire.'],['06_screen_4','Mini game variant: a side-view peg board. The jackpot flips the camera onto the pusher.'],['07_before_after_1','Juice pass, the collapse: the first version versus slow motion, camera zoom and a filling tray.'],['08_before_after_2','Environment variant: a recolour became a whole new world.'],['09_before_after_3','Mini game: sand jars that felt like an add-on, replaced by a side-view peg board.'],['10_timeline','Build timeline, from brief to public release.']],
+    tech:['TypeScript','PixiJS','GSAP','Web Audio API','MRAID 3.0','vite-plugin-singlefile','Claude Code'],
+    links:[{label:'Play on itch.io', url:'https://itsinb5.itch.io/coin-cascade'},{label:'Code on GitHub', url:'https://github.com/inbal-lavi5/coin-cascade-playable', icon:'i-gh'}],
+    video:'', cover:'assets/coin/01_cover.jpg', focus:'50% 30%' },
   { id:'last-bird-sliding', kind:'game', title:'Last Bird Sliding', tag:'Team', palette:['#123E6B','#8EC9FF','#FFE9A8'],
     summary:'Two penguins, one ice rink, a lot of fish. A fast 2-player PvP race.',
     description:['A fast-paced two-player PvP game: each player slides a penguin across the ice to eat as many fish as possible before time runs out. Special fish can help you or set you back.',
@@ -489,7 +534,7 @@ const projects = [
         ['Seeing a risk and not acting','After a schema change it only warned about a stale background service, which then crashed a real sync. Now a stale process gets restarted immediately.'],
         ['Over-engineering','A polling loop for cross-machine requests nobody needed. Both real triggers already happen on the home machine, so it came out.']] },
     gallery:[['01_dashboard','Dashboard: balance and monthly overview'],['02_analytics','Analytics: spending by category'],['03_budgets','Budgets: plan vs. actual'],['04_transactions','Transactions: searchable, filterable ledger'],['05_portfolio','Investment portfolio'],['06_loans','Loan payoff tracking'],['07_mobile_dashboard','Mobile view']],
-    galleryNote:'Screenshots show demo data.',
+    galleryDir:'assets/finance', galleryNote:'Screenshots show demo data.',
     tech:['Python','FastAPI','SQLAlchemy','PostgreSQL','React','TypeScript','Vite','Playwright','Vercel','Neon','Docker','AES-256-GCM','Claude Code'],
     links:[], video:'', cover:'assets/finance/01_dashboard.jpg' },
   { id:'nocturnal-cacti', kind:'animation', title:'Nocturnal Cacti', tag:'Stop-motion', palette:['#1B1E52','#E9A27A','#FFE9A8'],
@@ -606,21 +651,26 @@ document.addEventListener('error', e => {
   else img.outerHTML = drawnCover(p);
 }, true);
 
-function renderGrid(kind){
-  $('#grid-' + kind).innerHTML = projects.filter(p => p.kind === kind).map(p => `
-    <button class="card" type="button" data-id="${esc(p.id)}" style="--c:${COLOR[p.kind]}">
+const cardHtml = p => `
+    <button class="card${p.featured ? ' feat' : ''}" type="button" data-id="${esc(p.id)}" style="--c:${COLOR[p.kind]}">
       <div class="cover">${coverHtml(p)}${p.video ? `<span class="badge"><svg aria-hidden="true"><use href="#i-play"/></svg>Watch</span>` : ''}</div>
       <div class="card-body">
         <div class="meta"><span class="dot"></span><span class="tag">${esc(p.tag)}</span></div>
         <h3>${esc(p.title)}</h3>
         <p>${esc(p.summary)}</p>
         ${p.festivals ? `<p class="fest"><svg aria-hidden="true"><use href="#i-laurel"/></svg><span>${esc(p.festivals)}</span></p>` : ''}
+        ${p.speed ? `<p class="speed"><svg aria-hidden="true"><use href="#i-bolt"/></svg><span>${esc(p.speed)}</span></p>` : ''}
       </div>
-    </button>`).join('');
+    </button>`;
+function renderGrid(kind){
+  const list = projects.filter(p => p.kind === kind);
+  const feat = $('#feat-' + kind);
+  if(feat) feat.innerHTML = list.filter(p => p.featured).map(cardHtml).join('');
+  $('#grid-' + kind).innerHTML = list.filter(p => !p.featured || !feat).map(cardHtml).join('');
 }
 ['game','animation'].forEach(k => {
   renderGrid(k);
-  $('#grid-' + k).addEventListener('click', e => { const c = e.target.closest('.card'); if(c) openProject(c.dataset.id); });
+  [$('#grid-' + k), $('#feat-' + k)].forEach(el => el && el.addEventListener('click', e => { const c = e.target.closest('.card'); if(c) openProject(c.dataset.id); }));
 });
 
 /* project window */
@@ -632,10 +682,10 @@ function openProject(id){
   const src = embedUrl(p.video);
   $('#d-media').innerHTML = src
     ? `<iframe src="${esc(src)}" title="${esc(p.title)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`
-    : p.gallery ? `<img id="gal-img" src="assets/finance/${esc(p.gallery[0][0])}.jpg" alt="${esc(p.gallery[0][1])}">` : coverHtml(p, true);
-  const gallery = p.gallery ? `<div class="thumbs" role="group" aria-label="Screens">${p.gallery.map(([f,c],i) => `<button type="button" data-g="${i}" aria-pressed="${!i}" aria-label="${esc(c)}"><img src="assets/finance/${esc(f)}.jpg" alt=""></button>`).join('')}</div><p class="gal-cap" id="gal-cap">${esc(p.gallery[0][1])}<span> ${esc(p.galleryNote || '')}</span></p>` : '';
-  const ai = p.ai ? `<div class="d-ai"><h4>How I built it with AI</h4><p>${esc(p.ai.intro)}</p><h4>Mistakes I caught and corrected</h4><ol>${p.ai.caught.map(([t,d]) => `<li><b>${esc(t)}.</b> ${esc(d)}</li>`).join('')}</ol></div>` : '';
-  const links = p.links.map((l, i) => `<a class="btn ${i ? 'ghost' : (p.kind === 'game' ? 'solid' : 'clay')}" href="${esc(l.url)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-itch"/></svg>${esc(l.label)}</a>`);
+    : p.gallery ? `<img id="gal-img" src="${esc(p.galleryDir)}/${esc(p.gallery[0][0])}.jpg" alt="${esc(p.gallery[0][1])}">` : coverHtml(p, true);
+  const gallery = p.gallery ? `<div class="thumbs" role="group" aria-label="Screens">${p.gallery.map(([f,c],i) => `<button type="button" data-g="${i}" aria-pressed="${!i}" aria-label="${esc(c)}"><img src="${esc(p.galleryDir)}/${esc(f)}.jpg" alt="" loading="lazy"></button>`).join('')}</div><p class="gal-cap" id="gal-cap">${esc(p.gallery[0][1])}<span> ${esc(p.galleryNote || '')}</span></p>` : '';
+  const ai = p.ai ? `<div class="d-ai"><h4>How I built it with AI</h4><p>${esc(p.ai.intro)}</p><h4>${esc(p.ai.listTitle || 'Mistakes I caught and corrected')}</h4><ol>${p.ai.caught.map(([t,d]) => p.ai.sep ? `<li><b>${esc(t)}</b>${esc(p.ai.sep)}${esc(d)}</li>` : `<li><b>${esc(t)}.</b> ${esc(d)}</li>`).join('')}</ol></div>` : '';
+  const links = p.links.map((l, i) => `<a class="btn ${i ? 'ghost' : (p.kind === 'game' ? 'solid' : 'clay')}" href="${esc(l.url)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#${l.icon || 'i-itch'}"/></svg>${esc(l.label)}</a>`);
   if(p.video){ const w = watchLink(p.video); links.push(`<a class="btn ghost" href="${esc(p.video)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#${w.icon}"/></svg>${w.label}</a>`); }
   $('#d-body').innerHTML = `
     <div class="meta" style="--c:${COLOR[p.kind]}"><span class="dot"></span><span class="tag">${KIND_LABEL[p.kind]}</span><span>${esc(p.tag)}</span></div>
@@ -644,6 +694,7 @@ function openProject(id){
     ${p.description.map(t => `<p>${esc(t)}</p>`).join('')}
     ${ai}
     ${p.festivals ? `<p class="d-note fest"><svg aria-hidden="true"><use href="#i-laurel"/></svg><span>${esc(p.festivals)}.</span></p>` : ''}
+    ${p.speed ? `<p class="d-note speed"><svg aria-hidden="true"><use href="#i-bolt"/></svg><span>${esc(p.speed)}</span></p>` : ''}
     ${p.note ? `<p class="d-note">${esc(p.note)}</p>` : ''}
     <div class="d-tech">${p.tech.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>
     <div class="d-links">${links.join('')}</div>`;
@@ -657,7 +708,7 @@ function showGal(i){
   if(!current || !current.gallery) return;
   const n = current.gallery.length; i = (i + n) % n;
   const [f,c] = current.gallery[i];
-  $('#gal-img').src = 'assets/finance/' + f + '.jpg'; $('#gal-img').alt = c;
+  $('#gal-img').src = current.galleryDir + '/' + f + '.jpg'; $('#gal-img').alt = c;
   $('#gal-cap').firstChild.textContent = c;
   document.querySelectorAll('.thumbs button').forEach((b,k) => b.setAttribute('aria-pressed', k === i));
   galIndex = i;
